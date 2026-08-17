@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+    <title>Terceirão - Cachorro Quente</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎓 TERCEIRÃO</h1>
+        <p>Seu lanche ajuda a nossa formatura!</p>
+    </header>
+
+
+    <section class="titulo">
+        <h2>O que você irá pedir hoje?</h2>
+        <p>Escolha seu lanche e faça seu pedido 💙</p>
+    </section>
+
+
+    <!-- PRODUTOS -->
+
+    <section class="produtos">
+
+        <div class="card">
+            <div class="emoji">🌭</div>
+
+            <h3>Cachorro Quente</h3>
+
+            <p class="descricao">
+                Delicioso cachorro-quente.
+            </p>
+
+            <div class="preco">
+                R$ 5,50
+            </div>
+
+            <button class="btn-selecionar"
+                onclick="adicionar('cachorro')">
+                Adicionar
+            </button>
+        </div>
+
+
+        <div class="card">
+            <div class="emoji">🌭🥤</div>
+
+            <h3>Combo</h3>
+
+            <p class="descricao">
+                Cachorro-quente + refrigerante Guaraná.
+            </p>
+
+            <div class="preco">
+                R$ 6,50
+            </div>
+
+            <button class="btn-selecionar"
+                onclick="adicionar('combo')">
+                Adicionar
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- PEDIDO -->
+
+    <section class="pedido-container">
+
+        <h2>🛒 Seu pedido</h2>
+
+        <div class="campo">
+            <label for="nome">
+                Seu nome:
+            </label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Digite seu nome"
+            >
+        </div>
+
+
+        <div class="item-pedido">
+
+            <div class="item-info">
+                <span>🌭</span>
+
+                <div>
+                    <strong>Cachorro Quente</strong>
+                    <br>
+                    R$ 5,50
+                </div>
+            </div>
+
+            <div class="quantidade">
+
+                <button onclick="diminuir('cachorro')">
+                    −
+                </button>
+
+                <strong id="qtd-cachorro">
+                    0
+                </strong>
+
+                <button onclick="aumentar('cachorro')">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="item-pedido">
+
+            <div class="item-info">
+                <span>🌭🥤</span>
+
+                <div>
+                    <strong>Combo</strong>
+                    <br>
+                    R$ 6,50
+                </div>
+            </div>
+
+            <div class="quantidade">
+
+                <button onclick="diminuir('combo')">
+                    −
+                </button>
+
+                <strong id="qtd-combo">
+                    0
+                </strong>
+
+                <button onclick="aumentar('combo')">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="total">
+            Total: R$ <span id="total">0,00</span>
+        </div>
+
+
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+            📲 Enviar pedido pelo WhatsApp
+        </button>
+
+    </section>
+
+
+    <!-- PIX -->
+
+    <section class="pix">
+
+        <h2>💰 Pagamento via PIX</h2>
+
+        <p>
+            Você pode pagar seu pedido pelo PIX.
+        </p>
+
+        <div class="pix-numero">
+            51 99689-0929
+        </div>
+
+        <button class="btn-pix" onclick="copiarPix()">
+            📋 Copiar chave PIX
+        </button>
+
+        <p id="mensagemPix">
+            ✅ Chave PIX copiada!
+        </p>
+
+    </section>
+
+
+    <footer>
+        <p> <a href="https://www.instagram.com/302formandos_26?igsh=aXk2bDl5Nzg0YWti&igsi=aXk2bDl5Nzg0YWti">@302formandos_26</a></p>
+        <p>criado por: <a href="https://www.instagram.com/gabrieletei14?igsh=anU3ajZ2cmVzZDRn">@gabrieletei14</a></p>
+    </footer>
+
+
+    <script>
+
+        // PREÇOS
+
+        const precos = {
+            cachorro: 5.50,
+            combo: 6.50
+        };
+
+
+        // QUANTIDADES
+
+        let quantidade = {
+            cachorro: 0,
+            combo: 0
+        };
+
+
+        // ADICIONAR
+
+        function adicionar(produto) {
+
+            quantidade[produto]++;
+
+            atualizar();
+
+            document.querySelector(".pedido-container")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+        }
+
+
+        // AUMENTAR
+
+        function aumentar(produto) {
+
+            quantidade[produto]++;
+
+            atualizar();
+        }
+
+
+        // DIMINUIR
+
+        function diminuir(produto) {
+
+            if (quantidade[produto] > 0) {
+
+                quantidade[produto]--;
+
+            }
+
+            atualizar();
+        }
+
+
+        // ATUALIZAR PEDIDO
+
+        function atualizar() {
+
+            document.getElementById("qtd-cachorro")
+                .textContent = quantidade.cachorro;
+
+            document.getElementById("qtd-combo")
+                .textContent = quantidade.combo;
+
+
+            let total =
+                (quantidade.cachorro * precos.cachorro) +
+                (quantidade.combo * precos.combo);
+
+
+            document.getElementById("total")
+                .textContent = total.toFixed(2).replace(".", ",");
+        }
+
+
+        // ENVIAR WHATSAPP
+
+        function enviarWhatsApp() {
+
+            const nome =
+                document.getElementById("nome").value.trim();
+
+
+            if (nome === "") {
+
+                alert("Digite seu nome antes de enviar o pedido.");
+
+                document.getElementById("nome").focus();
+
+                return;
+            }
+
+
+            if (
+                quantidade.cachorro === 0 &&
+                quantidade.combo === 0
+            ) {
+
+                alert("Escolha pelo menos um produto.");
+
+                return;
+            }
+
+
+            let total =
+                (quantidade.cachorro * precos.cachorro) +
+                (quantidade.combo * precos.combo);
+
+
+            let mensagem =
+                "🌭 *PEDIDO - TERCEIRÃO*%0A%0A";
+
+            mensagem +=
+                "👤 *Nome:* " + nome + "%0A%0A";
+
+
+            if (quantidade.cachorro > 0) {
+
+                mensagem +=
+                    "🌭 Cachorro Quente: " +
+                    quantidade.cachorro +
+                    "x - R$ " +
+                    (quantidade.cachorro * 5.50)
+                    .toFixed(2)
+                    .replace(".", ",") +
+                    "%0A";
+            }
+
+
+            if (quantidade.combo > 0) {
+
+                mensagem +=
+                    "🌭🥤 Combo: " +
+                    quantidade.combo +
+                    "x - R$ " +
+                    (quantidade.combo * 6.50)
+                    .toFixed(2)
+                    .replace(".", ",") +
+                    "%0A";
+            }
+
+
+            mensagem +=
+                "%0A💰 *TOTAL: R$ " +
+                total.toFixed(2).replace(".", ",") +
+                "*";
+
+
+            mensagem +=
+                "%0A%0A💳 Pagamento via PIX: 51 99689-0929";
+
+
+            const numeroWhatsApp =
+                "5551996890929";
+
+
+            const url =
+                "https://wa.me/" +
+                numeroWhatsApp +
+                "?text=" +
+                mensagem;
+
+
+            window.open(url, "_blank");
+        }
+
+
+        // COPIAR PIX
+
+        function copiarPix() {
+
+            const pix = "51996890929";
+
+
+            navigator.clipboard.writeText(pix)
+                .then(function() {
+
+                    const mensagem =
+                        document.getElementById("mensagemPix");
+
+                    mensagem.style.display = "block";
+
+
+                    setTimeout(function() {
+
+                        mensagem.style.display = "none";
+
+                    }, 2500);
+
+                })
+                .catch(function() {
+
+                    alert(
+                        "Não foi possível copiar automaticamente. " +
+                        "PIX: 51996890929"
+                    );
+
+                });
+        }
+
+    </script>
+
+</body>
+</html>
