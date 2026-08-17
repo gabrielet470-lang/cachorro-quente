@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <title>Terceirão - Cachorro Quente</title>
 </head>
 
@@ -38,8 +39,7 @@
                 R$ 5,50
             </div>
 
-            <button class="btn-selecionar"
-                onclick="adicionar('cachorro')">
+            <button class="btn-selecionar" onclick="adicionar('cachorro')">
                 Adicionar
             </button>
         </div>
@@ -58,8 +58,25 @@
                 R$ 6,50
             </div>
 
-            <button class="btn-selecionar"
-                onclick="adicionar('combo')">
+            <button class="btn-selecionar" onclick="adicionar('combo')">
+                Adicionar
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍎</div>
+
+            <h3>Maçã do Amor</h3>
+
+            <p class="descricao">
+                Deliciosa maçã do amor.
+            </p>
+
+            <div class="preco">
+                R$ 3,00
+            </div>
+
+            <button class="btn-selecionar" onclick="adicionar('maca')">
                 Adicionar
             </button>
         </div>
@@ -75,14 +92,10 @@
 
         <div class="campo">
             <label for="nome">
-                Seu nome:
+                Seu nome e turma:
             </label>
 
-            <input
-                type="text"
-                id="nome"
-                placeholder="Digite seu nome"
-            >
+            <input type="text" id="nome" placeholder="Digite seu nome">
         </div>
 
 
@@ -126,8 +139,13 @@
                     <strong>Combo</strong>
                     <br>
                     R$ 6,50
+
                 </div>
+
             </div>
+
+
+
 
             <div class="quantidade">
 
@@ -147,6 +165,35 @@
 
         </div>
 
+        <div class="item-pedido">
+
+            <div class="item-info">
+                <span>🍎</span>
+
+                <div>
+                    <strong>Maçã do Amor</strong>
+                    <br>
+                    R$ 3,00
+                </div>
+            </div>
+
+            <div class="quantidade">
+
+                <button onclick="diminuir('maca')">
+                    −
+                </button>
+
+                <strong id="qtd-maca">
+                    0
+                </strong>
+
+                <button onclick="aumentar('maca')">
+                    +
+                </button>
+
+            </div>
+
+        </div>
 
         <div class="total">
             Total: R$ <span id="total">0,00</span>
@@ -186,215 +233,216 @@
 
 
     <footer>
-        <p> <a href="https://www.instagram.com/302formandos_26?igsh=aXk2bDl5Nzg0YWti&igsi=aXk2bDl5Nzg0YWti">@302formandos_26</a></p>
+        <p> <a
+                href="https://www.instagram.com/302formandos_26?igsh=aXk2bDl5Nzg0YWti&igsi=aXk2bDl5Nzg0YWti">@302formandos_26</a>
+        </p>
         <p>criado por: <a href="https://www.instagram.com/gabrieletei14?igsh=anU3ajZ2cmVzZDRn">@gabrieletei14</a></p>
     </footer>
 
 
-    <script>
+   <script>
+    // PREÇOS
+    const precos = {
+        cachorro: 5.50,
+        combo: 6.50,
+        maca: 3.00
+    };
 
-        // PREÇOS
+    // QUANTIDADES
+    let quantidade = {
+        cachorro: 0,
+        combo: 0,
+        maca: 0
+    };
 
-        const precos = {
-            cachorro: 5.50,
-            combo: 6.50
-        };
+    // ADICIONAR PRODUTO
+    function adicionar(produto) {
+        quantidade[produto]++;
 
+        atualizar();
 
-        // QUANTIDADES
+        document.querySelector(".pedido-container").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
 
-        let quantidade = {
-            cachorro: 0,
-            combo: 0
-        };
+    // AUMENTAR QUANTIDADE
+    function aumentar(produto) {
+        quantidade[produto]++;
+        atualizar();
+    }
 
-
-        // ADICIONAR
-
-        function adicionar(produto) {
-
-            quantidade[produto]++;
-
-            atualizar();
-
-            document.querySelector(".pedido-container")
-                .scrollIntoView({
-                    behavior: "smooth"
-                });
+    // DIMINUIR QUANTIDADE
+    function diminuir(produto) {
+        if (quantidade[produto] > 0) {
+            quantidade[produto]--;
         }
 
+        atualizar();
+    }
 
-        // AUMENTAR
+    // ATUALIZAR PEDIDO
+    function atualizar() {
 
-        function aumentar(produto) {
+        document.getElementById("qtd-cachorro").textContent =
+            quantidade.cachorro;
 
-            quantidade[produto]++;
+        document.getElementById("qtd-combo").textContent =
+            quantidade.combo;
 
-            atualizar();
+        document.getElementById("qtd-maca").textContent =
+            quantidade.maca;
+
+        // CALCULAR TOTAL
+        let total =
+            (quantidade.cachorro * precos.cachorro) +
+            (quantidade.combo * precos.combo) +
+            (quantidade.maca * precos.maca);
+
+        document.getElementById("total").textContent =
+            total.toFixed(2).replace(".", ",");
+    }
+
+
+    // ENVIAR PEDIDO PELO WHATSAPP
+    function enviarWhatsApp() {
+
+        const nome = document.getElementById("nome").value.trim();
+
+        // Verificar nome
+        if (nome === "") {
+            alert("Digite seu nome antes de enviar o pedido.");
+            document.getElementById("nome").focus();
+            return;
         }
 
-
-        // DIMINUIR
-
-        function diminuir(produto) {
-
-            if (quantidade[produto] > 0) {
-
-                quantidade[produto]--;
-
-            }
-
-            atualizar();
+        // Verificar se escolheu algum produto
+        if (
+            quantidade.cachorro === 0 &&
+            quantidade.combo === 0 &&
+            quantidade.maca === 0
+        ) {
+            alert("Escolha pelo menos um produto.");
+            return;
         }
 
-
-        // ATUALIZAR PEDIDO
-
-        function atualizar() {
-
-            document.getElementById("qtd-cachorro")
-                .textContent = quantidade.cachorro;
-
-            document.getElementById("qtd-combo")
-                .textContent = quantidade.combo;
+        // CALCULAR TOTAL
+        let total =
+            (quantidade.cachorro * precos.cachorro) +
+            (quantidade.combo * precos.combo) +
+            (quantidade.maca * precos.maca);
 
 
-            let total =
-                (quantidade.cachorro * precos.cachorro) +
-                (quantidade.combo * precos.combo);
+        // MONTAR MENSAGEM
+        let mensagem =
+            " *PEDIDO - TERCEIRÃO*%0A%0A";
+
+        mensagem +=
+            " *Nome e turma:* " + nome + "%0A%0A";
 
 
-            document.getElementById("total")
-                .textContent = total.toFixed(2).replace(".", ",");
-        }
-
-
-        // ENVIAR WHATSAPP
-
-        function enviarWhatsApp() {
-
-            const nome =
-                document.getElementById("nome").value.trim();
-
-
-            if (nome === "") {
-
-                alert("Digite seu nome antes de enviar o pedido.");
-
-                document.getElementById("nome").focus();
-
-                return;
-            }
-
-
-            if (
-                quantidade.cachorro === 0 &&
-                quantidade.combo === 0
-            ) {
-
-                alert("Escolha pelo menos um produto.");
-
-                return;
-            }
-
-
-            let total =
-                (quantidade.cachorro * precos.cachorro) +
-                (quantidade.combo * precos.combo);
-
-
-            let mensagem =
-                "🌭 *PEDIDO - TERCEIRÃO*%0A%0A";
+        // CACHORRO QUENTE
+        if (quantidade.cachorro > 0) {
 
             mensagem +=
-                "👤 *Nome:* " + nome + "%0A%0A";
-
-
-            if (quantidade.cachorro > 0) {
-
-                mensagem +=
-                    "🌭 Cachorro Quente: " +
-                    quantidade.cachorro +
-                    "x - R$ " +
-                    (quantidade.cachorro * 5.50)
+                "Cachorro Quente: " +
+                quantidade.cachorro +
+                "x - R$ " +
+                (quantidade.cachorro * precos.cachorro)
                     .toFixed(2)
                     .replace(".", ",") +
-                    "%0A";
-            }
+                "%0A";
+        }
 
 
-            if (quantidade.combo > 0) {
+        // COMBO
+        if (quantidade.combo > 0) {
 
-                mensagem +=
-                    "🌭🥤 Combo: " +
-                    quantidade.combo +
-                    "x - R$ " +
-                    (quantidade.combo * 6.50)
+            mensagem +=
+                "Combo: " +
+                quantidade.combo +
+                "x - R$ " +
+                (quantidade.combo * precos.combo)
                     .toFixed(2)
                     .replace(".", ",") +
-                    "%0A";
-            }
-
-
-            mensagem +=
-                "%0A💰 *TOTAL: R$ " +
-                total.toFixed(2).replace(".", ",") +
-                "*";
-
-
-            mensagem +=
-                "%0A%0A💳 Pagamento via PIX: 51 99689-0929";
-
-
-            const numeroWhatsApp =
-                "5551996890929";
-
-
-            const url =
-                "https://wa.me/" +
-                numeroWhatsApp +
-                "?text=" +
-                mensagem;
-
-
-            window.open(url, "_blank");
+                "%0A";
         }
 
 
-        // COPIAR PIX
+        // MAÇÃ DO AMOR
+        if (quantidade.maca > 0) {
 
-        function copiarPix() {
-
-            const pix = "51996890929";
-
-
-            navigator.clipboard.writeText(pix)
-                .then(function() {
-
-                    const mensagem =
-                        document.getElementById("mensagemPix");
-
-                    mensagem.style.display = "block";
-
-
-                    setTimeout(function() {
-
-                        mensagem.style.display = "none";
-
-                    }, 2500);
-
-                })
-                .catch(function() {
-
-                    alert(
-                        "Não foi possível copiar automaticamente. " +
-                        "PIX: 51996890929"
-                    );
-
-                });
+            mensagem +=
+                "Maçã do Amor: " +
+                quantidade.maca +
+                "x - R$ " +
+                (quantidade.maca * precos.maca)
+                    .toFixed(2)
+                    .replace(".", ",") +
+                "%0A";
         }
 
-    </script>
+
+        // TOTAL
+        mensagem +=
+            "*TOTAL: R$ " +
+            total.toFixed(2).replace(".", ",") +
+            "*";
+
+
+        // // PIX
+        // mensagem +=
+        //     "%0A%0A💳 Pagamento via PIX: 51 99689-0929";
+
+
+        // NÚMERO DO WHATSAPP
+        const numeroWhatsApp = "5551996890929";
+
+
+        // LINK DO WHATSAPP
+        const url =
+            "https://wa.me/" +
+            numeroWhatsApp +
+            "?text=" +
+            mensagem;
+
+
+        // ABRIR WHATSAPP
+        window.open(url, "_blank");
+    }
+
+
+    // COPIAR PIX
+    function copiarPix() {
+
+        const pix = "51996890929";
+
+        navigator.clipboard.writeText(pix)
+            .then(function () {
+
+                const mensagem =
+                    document.getElementById("mensagemPix");
+
+                mensagem.style.display = "block";
+
+                setTimeout(function () {
+
+                    mensagem.style.display = "none";
+
+                }, 2500);
+
+            })
+            .catch(function () {
+
+                alert(
+                    "Não foi possível copiar automaticamente. " +
+                    "PIX: 51996890929"
+                );
+
+            });
+    }
+</script>
 
 </body>
+
 </html>
